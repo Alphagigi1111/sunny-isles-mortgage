@@ -477,7 +477,7 @@ footer{margin-top:clamp(64px,9vw,110px);border-top:1px solid var(--on-black-line
             <label class="consent"><input type="checkbox" id="f-consent"> I agree to be contacted by Carmen Geraldine Schafer of Dezer Platinum Realty by email, phone or text about real estate services. Consent is not a condition of any purchase.</label>
             <div class="err" id="f-consent-err" aria-live="polite"></div>
 
-            <p class="attached" id="attached"></p>
+            <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="f-site">Leave this field empty</label><input type="text" id="f-site" name="_gotcha" tabindex="-1" autocomplete="off"></div><p class="attached" id="attached"></p>
             <button class="btn block" type="submit" id="submit">Send my details</button>
           </div>
 
@@ -853,7 +853,7 @@ function validate(){
 $("#lead").addEventListener("submit", function(e){
   e.preventDefault();
   if(!validate()){ var bad = $("#lead [aria-invalid='true']") || $("#market button"); if(bad) bad.focus(); return; }
-  var lead = {
+  if($("#f-site") && $("#f-site").value){ thanks("friend"); return; } var lead = {
     inMarket: market === "yes" ? "Yes" : "Not yet",
     name: $("#f-name").value.trim(), email: $("#f-email").value.trim(), phone: $("#f-phone").value.trim(),
     area: market === "yes" ? area : "", budget: market === "yes" ? $("#f-budget").value : "", timeline: market === "yes" ? $("#f-time").value : "",
