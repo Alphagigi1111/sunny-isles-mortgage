@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Isles Mortgage Estimator</title>
+<meta name="description" content="Estimate your monthly payment and see which loan types may fit a condo, house or townhouse in Sunny Isles Beach, Aventura and Bal Harbour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000000;
+  --white:#FFFFFF;
+  --gold:#C6A15B;
+  --gold-dim:rgba(198,161,91,.55);
+  --gold-faint:rgba(198,161,91,.14);
+  --on-black-2:rgba(255,255,255,.66);
+  --on-black-line:rgba(255,255,255,.16);
+  --on-white-2:rgba(0,0,0,.6);
+  --on-white-line:rgba(0,0,0,.12);
+  --serif:"Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
+  --sans:"Jost", "Futura", "Century Gothic", "Avenir Next", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+
+/* ---------- Header ---------- */
+header{border-bottom:1px solid var(--on-black-line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
+.wordmark{display:flex;flex-direction:column;line-height:1.1;text-decoration:none}
+.wordmark b{font-family:var(--serif);font-weight:400;font-size:clamp(17px,2.2vw,22px);letter-spacing:.28em}
+.wordmark span{font-size:11.5px;letter-spacing:.2em;color:var(--gold);margin-top:6px}
+.bar nav{display:flex;gap:30px;font-size:14px;letter-spacing:.06em}
+.bar nav a{text-decoration:none;color:var(--on-black-2)}
+.bar nav a:hover{color:var(--white)}
+.bar .es{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:15px;white-space:nowrap}
+
+.notice{border:1px solid var(--gold-dim);padding:12px 18px;font-size:13.5px;color:var(--on-black-2);display:flex;gap:12px;align-items:flex-start;margin-top:22px}
+.notice b{color:var(--gold);font-weight:500;white-space:nowrap}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(36px,5vw,56px);display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.015em}
+.hero p{color:var(--on-black-2);font-size:17px;font-weight:300;max-width:42ch}
+.hero .rate-note{margin-top:18px;font-size:13.5px;color:var(--gold)}
+
+/* ---------- Calculator ---------- */
+.calc{display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--on-black-line)}
+.inputs{background:var(--white);color:var(--black);padding:clamp(22px,3.5vw,40px)}
+.inputs h2,.section-h{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.15}
+.inputs .lede{color:var(--on-white-2);font-size:14.5px;margin-top:6px}
+.group{margin-top:28px}
+.group > label,.group > .lab{display:block;font-size:13.5px;font-weight:500;letter-spacing:.04em;margin-bottom:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--black)}
+.seg.four{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
+.seg button{background:var(--white);border:0;border-right:1px solid var(--black);padding:12px 8px;font-size:14px;line-height:1.25;transition:background .15s,color .15s}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.seg button:hover:not([aria-pressed="true"]){background:var(--gold-faint)}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14.5px}
+.check input{width:18px;height:18px;accent-color:var(--black)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.money{position:relative}
+.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--on-white-2);pointer-events:none}
+.money.pct span{left:auto;right:14px}
+.inputs input[type=text],.inputs select,.inputs input[type=number]{width:100%;height:50px;border:0;border-bottom:1px solid var(--black);background:transparent;padding:0 14px;font-size:17px;border-radius:0;-webkit-appearance:none;appearance:none}
+.money input{padding-left:30px!important}
+.money.pct input{padding-left:14px!important;padding-right:34px!important}
+.inputs select{background-image:linear-gradient(45deg,transparent 50%,#000 50%),linear-gradient(135deg,#000 50%,transparent 50%);background-position:calc(100% - 18px) 22px,calc(100% - 13px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.inputs input:focus,.inputs select:focus{outline:none;border-bottom:2px solid var(--gold)}
+input[type=range]{width:100%;accent-color:var(--black);margin-top:14px}
+.range-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--on-white-2)}
+.small{font-size:12.5px;color:var(--on-white-2);margin-top:6px}
+details.costs{margin-top:28px;border-top:1px solid var(--on-white-line);padding-top:18px}
+details.costs summary{cursor:pointer;font-size:14px;font-weight:500;letter-spacing:.04em;list-style:none;display:flex;justify-content:space-between}
+details.costs summary::after{content:"+";font-size:20px;line-height:1}
+details.costs[open] summary::after{content:"−"}
+details.costs summary::-webkit-details-marker{display:none}
+.inputs .row3 label{font-size:12.5px;color:var(--on-white-2);display:block}
+
+.result{padding:clamp(22px,3.5vw,40px);position:relative}
+.result-sticky{position:sticky;top:24px}
+.result .k{font-size:13.5px;letter-spacing:.08em;color:var(--on-black-2)}
+.pay{font-family:var(--serif);font-weight:400;color:var(--gold);font-size:clamp(58px,8vw,96px);line-height:1;letter-spacing:-.02em;margin-top:10px}
+.pay small{font-family:var(--sans);font-size:16px;color:var(--on-black-2);letter-spacing:0;margin-left:6px}
+.prog{margin-top:12px;font-size:15px}
+.prog b{font-weight:500}
+.prog .st{display:inline-block;margin-left:8px;font-size:12px;letter-spacing:.06em;border:1px solid var(--gold);color:var(--gold);padding:1px 8px}
+.stack{display:flex;height:12px;margin-top:26px;gap:2px}
+.stack i{display:block;height:100%;transition:flex-grow .5s ease}
+.legend{margin-top:18px;display:grid;gap:0}
+.legend div{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--on-black-line);font-size:15px}
+.legend i{width:10px;height:10px;display:block}
+.legend span:last-child{font-weight:500}
+.sw1{background:var(--gold)}
+.sw2{background:var(--white)}
+.sw3{background:var(--gold-dim)}
+.sw4{background:rgba(255,255,255,.45)}
+.sw5{background:transparent;box-shadow:inset 0 0 0 1px var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border-top:1px solid var(--on-black-line)}
+.stats div{padding:16px 0;border-bottom:1px solid var(--on-black-line)}
+.stats div:nth-child(odd){padding-right:14px;border-right:1px solid var(--on-black-line)}
+.stats div:nth-child(even){padding-left:18px}
+.stats small{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--on-black-2)}
+.stats b{font-family:var(--serif);font-weight:400;font-size:24px}
+.result .cta{margin-top:26px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;border:1px solid var(--gold);background:var(--gold);color:var(--black);padding:15px 28px;font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.line{background:transparent;color:var(--gold)}
+.btn.line:hover{background:var(--gold);color:var(--black)}
+.btn.block{width:100%}
+
+/* ---------- Sections ---------- */
+.section{padding:clamp(64px,9vw,110px) 0 0}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:34px}
+.section-head p{color:var(--on-black-2);font-weight:300;max-width:52ch}
+
+.loans{border-top:1px solid var(--white)}
+.loan{display:grid;grid-template-columns:1.3fr .7fr .7fr 1.6fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--on-black-line)}
+.loan h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2}
+.loan .sub{font-size:13px;color:var(--on-black-2)}
+.loan .num small{display:block;font-size:12px;color:var(--on-black-2);letter-spacing:.06em}
+.loan .num b{font-weight:500;font-size:17px}
+.loan .notes{font-size:14px;color:var(--on-black-2)}
+.loan .notes li{margin:0 0 4px}
+.loan .notes ul{margin:0;padding-left:16px}
+.badge{display:inline-block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;margin-top:8px}
+.badge.fit{background:var(--gold);color:var(--black)}
+.badge.look{border:1px solid var(--gold);color:var(--gold)}
+.badge.no{border:1px solid var(--on-black-line);color:var(--on-black-2)}
+.loan.no h3,.loan.no .num{opacity:.45}
+.loan button.use{background:transparent;border:1px solid var(--on-black-line);padding:10px 16px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.loan button.use:hover{border-color:var(--gold);color:var(--gold)}
+.loan button.use[aria-pressed="true"]{border-color:var(--gold);background:var(--gold);color:var(--black)}
+.loan button.use[disabled]{opacity:.3;cursor:not-allowed}
+.condo-note{margin-top:18px;font-size:14px;color:var(--on-black-2);border-left:1px solid var(--gold);padding-left:16px;max-width:80ch}
+
+.table-wrap{overflow-x:auto;border-top:1px solid var(--white)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:right;padding:16px 14px;border-bottom:1px solid var(--on-black-line);font-size:15px;white-space:nowrap}
+th{font-weight:500;font-size:12.5px;letter-spacing:.08em;color:var(--on-black-2)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:first-child{font-family:var(--serif);font-size:22px}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:rgba(255,255,255,.04)}
+tbody tr.current{background:var(--gold-faint)}
+tbody tr.current td:first-child{color:var(--gold)}
+tbody tr.below td{color:var(--on-black-2)}
+td.total{font-weight:500}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;border:1px solid var(--on-black-line);margin-top:0}
+.contact-copy{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.contact-copy h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,54px);line-height:1.05}
+.contact-copy p{color:var(--on-black-2);font-weight:300;margin-top:16px;max-width:40ch}
+.agent{border-top:1px solid var(--gold);padding-top:20px}
+.agent b{font-family:var(--serif);font-weight:400;font-size:24px;display:block}
+.agent span{display:block;font-size:14px;color:var(--on-black-2)}
+.agent em{font-family:var(--serif);color:var(--gold);font-size:17px;display:block;margin-top:10px}
+.form{background:var(--white);color:var(--black);padding:clamp(26px,4vw,48px)}
+.form h3{font-family:var(--serif);font-weight:400;font-size:26px}
+.yn{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--black);margin-top:16px}
+.yn button{background:var(--white);border:0;padding:14px;font-size:15px}
+.yn button + button{border-left:1px solid var(--black)}
+.yn button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.field{margin-top:20px}
+.field label{display:block;font-size:13px;font-weight:500;letter-spacing:.04em}
+.field label em{font-style:normal;font-weight:400;color:var(--on-white-2)}
+.field input,.field select{width:100%;height:46px;border:0;border-bottom:1px solid var(--black);background:transparent;padding:0 2px;font-size:16px;border-radius:0;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,#000 50%),linear-gradient(135deg,#000 50%,transparent 50%);background-position:calc(100% - 14px) 20px,calc(100% - 9px) 20px;background-size:5px 5px;background-repeat:no-repeat}
+.field input:focus,.field select:focus{outline:none;border-bottom:2px solid var(--gold)}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-bottom:2px solid var(--black)}
+.err{font-size:13px;margin-top:6px;font-weight:500}
+.err:empty{display:none}
+.err::before{content:"! ";color:var(--gold);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pills button{background:var(--white);border:1px solid var(--black);padding:8px 14px;font-size:14px}
+.pills button[aria-pressed="true"]{background:var(--black);color:var(--white)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:13px;color:var(--on-white-2)}
+.consent input{margin-top:3px;width:16px;height:16px;accent-color:var(--black);flex:none}
+.form .btn{margin-top:24px;background:var(--black);border-color:var(--black);color:var(--white)}
+.form .btn:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.form .notice{border-color:var(--on-white-line);color:var(--on-white-2);margin-top:22px}
+.form .notice b{color:var(--black)}
+.attached{margin-top:18px;font-size:13px;color:var(--on-white-2);border-top:1px solid var(--on-white-line);padding-top:14px}
+.attached b{color:var(--black);font-weight:500}
+.thanks{text-align:center;padding:30px 0}
+.thanks .mono{font-family:var(--serif);font-size:56px;color:var(--gold);line-height:1}
+.thanks h3{margin-top:14px}
+.thanks p{color:var(--on-white-2);margin:10px auto 0;max-width:40ch}
+[hidden]{display:none!important}
+
+/* ---------- Footer ---------- */
+footer{margin-top:clamp(64px,9vw,110px);border-top:1px solid var(--on-black-line);padding:48px 0 40px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;align-items:start}
+.foot .wordmark b{font-size:18px}
+.foot p{font-size:14px;color:var(--on-black-2);line-height:1.7}
+.foot p strong{color:var(--white);font-weight:500}
+.foot .es{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:17px;margin-top:8px;display:block}
+.legal{margin-top:36px;padding-top:22px;border-top:1px solid var(--on-black-line);font-size:12.5px;color:var(--on-black-2);max-width:110ch}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .calc,.contact,.hero,.section-head,.foot{grid-template-columns:1fr}
+  .result-sticky{position:static}
+  .loan{grid-template-columns:1fr 1fr;gap:12px 20px}
+  .loan > div:first-child,.loan .notes{grid-column:1/-1}
+  .loan button.use{grid-column:1/-1;justify-self:start}
+  .bar nav{display:none}
+}
+@media (max-width:560px){
+  .seg.four{grid-template-columns:1fr 1fr}
+  .seg.four button:nth-child(2){border-right:0}
+  .seg.four button:nth-child(-n+2){border-bottom:1px solid var(--black)}
+  .row2,.form .two{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr 1fr}
+  .bar{height:72px}
+  .bar .es{display:none}
+  .notice{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="#top" id="top">
+      <b>SUNNY ISLES</b>
+      <span>FL REAL ESTATE</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#loans">Loan options</a>
+      <a href="#down">Down payment</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="es">Hablo Español</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" role="note"><b>Educational only.</b><span>Figures on this page are estimates, not a loan offer or rate quote. Contact a licensed mortgage broker or lender for an actual quote.</span></div>
+
+  <section class="hero">
+    <h1>Know your number before you fall for the view.</h1>
+    <div>
+      <p>Estimate the monthly cost of a condo, house or townhouse in Sunny Isles Beach, Aventura or Bal Harbour, and see which loan types may fit you.</p>
+      <p class="rate-note" id="rate-note"></p>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="calc" id="calculator" aria-label="Mortgage calculator">
+    <div class="inputs">
+      <h2>Your scenario</h2>
+      <p class="lede">Results update as you type.</p>
+
+      <div class="group">
+        <span class="lab" id="lab-prop">Property type</span>
+        <div class="seg" role="group" aria-labelledby="lab-prop" id="prop">
+          <button type="button" data-v="condo" aria-pressed="true">Condo</button>
+          <button type="button" data-v="house" aria-pressed="false">House</button>
+          <button type="button" data-v="townhouse" aria-pressed="false">Townhouse</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="lab" id="lab-buyer">I am buying as</span>
+        <div class="seg four" role="group" aria-labelledby="lab-buyer" id="buyer">
+          <button type="button" data-v="first" aria-pressed="true">First-time buyer</button>
+          <button type="button" data-v="repeat" aria-pressed="false">Repeat buyer, main home</button>
+          <button type="button" data-v="second" aria-pressed="false">Second home</button>
+          <button type="button" data-v="investor" aria-pressed="false">Investor</button>
+        </div>
+        <label class="check" id="vet-wrap"><input type="checkbox" id="vet"> I am a veteran or active-duty service member</label>
+      </div>
+
+      <div class="group">
+        <label for="price">Purchase price</label>
+        <div class="money"><span>$</span><input type="text" id="price" inputmode="numeric" value="850,000" autocomplete="off"></div>
+      </div>
+
+      <div class="group">
+        <div class="row2">
+          <div>
+            <label for="downPct">Down payment</label>
+            <div class="money pct"><span>%</span><input type="number" id="downPct" min="0" max="100" step="0.5" value="20"></div>
+          </div>
+          <div>
+            <label for="downAmt" class="sr">Down payment in dollars</label>
+            <span class="lab" aria-hidden="true">&nbsp;</span>
+            <div class="money"><span>$</span><input type="text" id="downAmt" inputmode="numeric" value="170,000" autocomplete="off"></div>
+          </div>
+        </div>
+        <input type="range" id="downRange" min="0" max="50" step="0.5" value="20" aria-label="Down payment percent">
+        <div class="range-meta"><span>0%</span><span>25%</span><span>50%</span></div>
+      </div>
+
+      <div class="group row2">
+        <div>
+          <label for="credit">Credit score</label>
+          <select id="credit">
+            <option value="760">760 or higher</option>
+            <option value="740" selected>740 to 759</option>
+            <option value="720">720 to 739</option>
+            <option value="700">700 to 719</option>
+            <option value="680">680 to 699</option>
+            <option value="660">660 to 679</option>
+            <option value="640">640 to 659</option>
+            <option value="620">620 to 639</option>
+            <option value="580">580 to 619</option>
+            <option value="500">Below 580</option>
+          </select>
+        </div>
+        <div>
+          <label for="term">Loan term</label>
+          <select id="term">
+            <option value="30" selected>30 years</option>
+            <option value="15">15 years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="group" id="rent-wrap" hidden>
+        <label for="rent">Expected monthly rent</label>
+        <div class="money"><span>$</span><input type="text" id="rent" inputmode="numeric" value="5,200" autocomplete="off"></div>
+        <p class="small">Used to check investor loans that qualify on rental income instead of your personal income.</p>
+      </div>
+
+      <details class="costs">
+        <summary>Taxes, insurance and HOA</summary>
+        <p class="small" style="margin-top:10px">Starting values are South Florida estimates for the property type you chose. Replace them with the real numbers from a listing.</p>
+        <div class="row3" style="margin-top:12px">
+          <div><label for="tax">Property tax, % per year</label><div class="money pct"><span>%</span><input type="number" id="tax" step="0.05" min="0"></div></div>
+          <div><label for="ins">Insurance, $ per year</label><div class="money"><span>$</span><input type="text" id="ins" inputmode="numeric"></div></div>
+          <div><label for="hoa">HOA, $ per month</label><div class="money"><span>$</span><input type="text" id="hoa" inputmode="numeric"></div></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="result-sticky">
+        <div class="k">Estimated monthly payment</div>
+        <div class="pay"><span id="pay">$0</span><small>/mo</small></div>
+        <div class="prog" id="prog"></div>
+        <div class="stack" id="stack" aria-hidden="true"></div>
+        <div class="legend" id="legend"></div>
+        <div class="stats">
+          <div><small>Loan amount</small><b id="s-loan">$0</b></div>
+          <div><small>Loan-to-value</small><b id="s-ltv">0%</b></div>
+          <div><small>Cash to close</small><b id="s-cash">$0</b></div>
+          <div><small>Total interest</small><b id="s-int">$0</b></div>
+        </div>
+        <div class="cta"><a class="btn block" href="#contact">Talk through this scenario</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOANS -->
+  <section class="section" id="loans">
+    <div class="section-head">
+      <h2 class="section-h">Loan options for your scenario</h2>
+      <p>Each loan type is checked against your price, down payment, credit and how you'll use the home. Choose one to see its payment above.</p>
+    </div>
+    <div class="loans" id="loan-list"></div>
+    <p class="condo-note" id="condo-note"></p>
+  </section>
+
+  <!-- DOWN PAYMENT -->
+  <section class="section" id="down">
+    <div class="section-head">
+      <h2 class="section-h">What changes with more down</h2>
+      <p id="sim-sub">Same home, same loan type, different down payments. Select a row to use it.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Down</th><th scope="col">Down payment</th><th scope="col">Loan amount</th><th scope="col">Rate</th><th scope="col">Mortgage insurance</th><th scope="col">Monthly payment</th><th scope="col">Cash to close</th></tr></thead>
+        <tbody id="sim"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="contact">
+      <div class="contact-copy">
+        <div>
+          <h2>Let's find the home that fits this number.</h2>
+          <p>Share a few details and Carmen will contact you personally with homes that match your budget, plus introductions to trusted local lenders.</p>
+        </div>
+        <div class="agent">
+          <b>Carmen Geraldine Schafer</b>
+          <span>Broker Associate · Lic. #3226715</span>
+          <span>Dezer Platinum Realty</span>
+          <em>Hablo Español</em>
+        </div>
+      </div>
+
+      <div class="form" id="form-panel">
+        <form id="lead" novalidate>
+          <h3 id="q-market">Are you currently in the market?</h3>
+          <div class="yn" role="group" aria-labelledby="q-market" id="market">
+            <button type="button" data-v="yes" aria-pressed="false">Yes</button>
+            <button type="button" data-v="no" aria-pressed="false">Not yet</button>
+          </div>
+          <div class="err" id="market-err" aria-live="polite"></div>
+
+          <div id="fields" hidden>
+            <div class="field">
+              <label for="f-name">Full name</label>
+              <input id="f-name" autocomplete="name">
+              <div class="err" id="f-name-err" aria-live="polite"></div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" type="email" autocomplete="email" inputmode="email">
+                <div class="err" id="f-email-err" aria-live="polite"></div>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone <em id="phone-opt">(optional)</em></label>
+                <input id="f-phone" type="tel" autocomplete="tel" inputmode="tel">
+                <div class="err" id="f-phone-err" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div id="yes-fields">
+              <div class="field">
+                <span class="lab" style="font-size:13px;font-weight:500;letter-spacing:.04em" id="lab-area">Area</span>
+                <div class="pills" role="group" aria-labelledby="lab-area" id="area">
+                  <button type="button" data-v="Aventura" aria-pressed="false">Aventura</button>
+                  <button type="button" data-v="Sunny Isles Beach" aria-pressed="false">Sunny Isles Beach</button>
+                  <button type="button" data-v="Bal Harbour" aria-pressed="false">Bal Harbour</button>
+                </div>
+                <div class="err" id="area-err" aria-live="polite"></div>
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label for="f-budget">Budget</label>
+                  <select id="f-budget">
+                    <option value="">Select</option>
+                    <option>Under $500K</option>
+                    <option>$500K to $1M</option>
+                    <option>$1M to $2M</option>
+                    <option>$2M to $5M</option>
+                    <option>$5M and above</option>
+                  </select>
+                  <div class="err" id="f-budget-err" aria-live="polite"></div>
+                </div>
+                <div class="field">
+                  <label for="f-time">Timeline</label>
+                  <select id="f-time">
+                    <option value="">Select</option>
+                    <option>0 to 3 months</option>
+                    <option>3 to 6 months</option>
+                    <option>6 to 9 months</option>
+                    <option>9 to 12 months</option>
+                    <option>Unknown</option>
+                  </select>
+                  <div class="err" id="f-time-err" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+
+            <label class="consent"><input type="checkbox" id="f-consent"> I agree to be contacted by Carmen Geraldine Schafer of Dezer Platinum Realty by email, phone or text about real estate services. Consent is not a condition of any purchase.</label>
+            <div class="err" id="f-consent-err" aria-live="polite"></div>
+
+            <p class="attached" id="attached"></p>
+            <button class="btn block" type="submit" id="submit">Send my details</button>
+          </div>
+
+          <div class="notice" role="note"><b>Educational only.</b><span>This page does not provide loan offers or rate quotes. Contact a licensed mortgage broker or lender for an actual quote.</span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="wordmark"><b>SUNNY ISLES</b><span>FL REAL ESTATE</span></div>
+        <span class="es">Hablo Español</span>
+      </div>
+      <p><strong>Carmen Geraldine Schafer</strong><br>Broker Associate<br>Lic. #3226715</p>
+      <p><strong>Dezer Platinum Realty</strong><br>3909 NE 163rd St<br>North Miami Beach, FL 33160</p>
+    </div>
+    <p class="legal" id="legal"></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* =====================================================================
+   CONFIG: update RATES weekly (Freddie Mac releases on Thursdays:
+   https://www.freddiemac.com/pmms) and limits each January.
+   ===================================================================== */
+var CONFIG = {
+  RATES: { asOf: "November 25, 2026", source: "Freddie Mac PMMS", fixed30: 7.21, fixed15: 6.54 },
+
+  // Adjustments added to the base rate (percentage points). Estimates.
+  SPREAD: { jumbo: 0.15, fha: -0.30, va: -0.45, arm: -0.55, dscr: 1.10, secondHome: 0.30, investment: 0.80 },
+
+  CONFORMING_LIMIT: 832750,  // 2026 FHFA one-unit baseline (2027 not yet announced)
+  FHA_LIMIT: 667000,         // 2026 Miami-Dade one-unit FHA limit; verify on HUD's site
+
+  CLOSING_PCT_PRICE: 0.02,   // title, fees, prepaids (estimate)
+  CLOSING_PCT_LOAN: 0.0055,  // Florida doc stamps 0.35% + intangible tax 0.20% on the loan
+
+  DEFAULTS: {                // starting values per property type (estimates)
+    condo:     { tax: 1.9, ins: 1800,  hoa: 1100 },
+    house:     { tax: 1.9, ins: 9500,  hoa: 0 },
+    townhouse: { tax: 1.9, ins: 5200,  hoa: 450 }
+  },
+
+  // Where leads go. Paste a Formspree, Zapier or Make webhook URL here.
+  // Formspree example: "https://formspree.io/f/abcdwxyz"
+  LEAD_ENDPOINT: "",
+  // Optional fallback: if no endpoint, open the visitor's email app addressed to this inbox.
+  LEAD_EMAIL: ""
+};
+
+/* ===================== helpers ===================== */
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+var usd0 = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+function $f(n){ return usd0.format(Math.round(n||0)); }
+function num(v){ var n = parseFloat(String(v).replace(/[^0-9.]/g,"")); return isFinite(n) ? n : 0; }
+function commas(n){ return Math.round(n).toLocaleString("en-US"); }
+function pct(n,d){ return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toFixed(d||0)+"%"; }
+function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+function pmt(L, ratePct, years){ var r = ratePct/100/12, n = years*12; if(L<=0) return 0; if(r===0) return L/n; return L*r/(1-Math.pow(1+r,-n)); }
+function store(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function read(k,d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+
+/* ===================== state ===================== */
+var S = { prop:"condo", buyer:"first", vet:false, price:850000, downPct:20, credit:740, term:30, rent:5200,
+          tax:null, ins:null, hoa:null, edited:{tax:false,ins:false,hoa:false}, selected:null };
+function applyDefaults(){
+  var d = CONFIG.DEFAULTS[S.prop];
+  ["tax","ins","hoa"].forEach(function(k){ if(!S.edited[k]) S[k] = d[k]; });
+  $("#tax").value = S.tax;
+  $("#ins").value = commas(S.ins);
+  $("#hoa").value = commas(S.hoa);
+}
+
+/* ===================== pricing ===================== */
+var CREDIT_ADJ = {760:0, 740:0.125, 720:0.25, 700:0.375, 680:0.5, 660:0.75, 640:1.0, 620:1.25};
+var FHA_ADJ = {760:0, 740:0, 720:0, 700:0, 680:0, 660:0.125, 640:0.25, 620:0.375, 580:0.5, 500:0.9};
+var PMI_CREDIT = {760:1, 740:1.15, 720:1.3, 700:1.5, 680:1.75, 660:2.1, 640:2.4, 620:2.7};
+function pmiRate(ltv, credit){ // annual %, conventional
+  if(ltv <= 80) return 0;
+  var base = ltv > 95 ? 0.62 : ltv > 90 ? 0.46 : ltv > 85 ? 0.32 : 0.2;
+  return base * (PMI_CREDIT[credit] || 2.7);
+}
+function occAdj(){ return S.buyer === "second" ? CONFIG.SPREAD.secondHome : S.buyer === "investor" ? CONFIG.SPREAD.investment : 0; }
+function isPrimary(){ return S.buyer === "first" || S.buyer === "repeat"; }
+function baseRate(term){ return term === 15 ? CONFIG.RATES.fixed15 : CONFIG.RATES.fixed30; }
+
+var PROGRAMS = [
+  {id:"conv30", name:"Conventional 30-year", sub:"Fixed rate, Fannie Mae / Freddie Mac", term:30},
+  {id:"conv15", name:"Conventional 15-year", sub:"Fixed rate, pays off twice as fast", term:15},
+  {id:"jumbo",  name:"Jumbo", sub:"For loans above "+$f(CONFIG.CONFORMING_LIMIT), term:null},
+  {id:"fha",    name:"FHA", sub:"Government-insured, lower credit allowed", term:null},
+  {id:"va",     name:"VA", sub:"For veterans and service members", term:null},
+  {id:"arm",    name:"5/6 adjustable rate", sub:"Fixed 5 years, then adjusts every 6 months", term:30},
+  {id:"dscr",   name:"Investor (rental income)", sub:"Qualifies on the property's rent", term:30}
+];
+
+/* Evaluate one program for a scenario. Returns {status, rate, pi, mi, total, loan, notes, ...} */
+function evaluate(p, sc){
+  var price = sc.price, down = price*sc.downPct/100, baseLoan = Math.max(0, price - down);
+  var term = p.term || sc.term, credit = sc.credit;
+  var notes = [], status = "fit", rate = 0, miMonthly = 0, financed = 0, minDown = 0;
+  function no(msg){ status = "no"; notes.unshift(msg); }
+  function look(msg){ if(status !== "no") status = "look"; notes.push(msg); }
+  var conforming = baseLoan <= CONFIG.CONFORMING_LIMIT;
+
+  if(p.id === "conv30" || p.id === "conv15" || p.id === "arm"){
+    var jumboSized = !conforming;
+    if(p.id === "arm" && jumboSized){
+      minDown = S.buyer === "investor" ? 30 : S.buyer === "second" ? 20 : (credit >= 740 ? 10 : 20);
+      if(credit < 700) no("Jumbo-size adjustable loans usually need a 700+ credit score.");
+      rate = baseRate(30) + CONFIG.SPREAD.arm + CONFIG.SPREAD.jumbo + (CREDIT_ADJ[credit]||1.25) + occAdj();
+    } else {
+      if(jumboSized) no("Loan is above the "+$f(CONFIG.CONFORMING_LIMIT)+" conforming limit. See Jumbo.");
+      if(!(credit in CREDIT_ADJ)) no("Conventional loans need a 620+ credit score.");
+      minDown = S.buyer === "first" ? 3 : S.buyer === "repeat" ? 5 : S.buyer === "second" ? 10 : 15;
+      if(p.id === "arm") minDown = Math.max(minDown, 5);
+      rate = baseRate(term) + (p.id === "arm" ? CONFIG.SPREAD.arm : 0) + (CREDIT_ADJ[credit]||1.25) + occAdj();
+    }
+    var ltv = baseLoan/price*100;
+    miMonthly = baseLoan * pmiRate(ltv, credit)/100/12;
+    if(miMonthly > 0) notes.push("Private mortgage insurance until you reach 20% equity.");
+    if(p.id === "conv15") notes.push("Higher payment, far less total interest.");
+    if(p.id === "arm") notes.push("Rate can rise after year 5. Good if you plan to sell or refinance.");
+    if(S.prop === "condo" && status !== "no") notes.push("Building must pass the lender's condo review.");
+  }
+  else if(p.id === "jumbo"){
+    if(conforming) no("Your loan fits under the conforming limit, so you don't need a jumbo loan.");
+    if(credit < 700) no("Jumbo loans usually need a 700+ credit score.");
+    minDown = S.buyer === "investor" ? 30 : S.buyer === "second" ? 20 : (credit >= 740 ? 10 : 20);
+    rate = baseRate(term) + CONFIG.SPREAD.jumbo + (CREDIT_ADJ[credit]||1.25)*0.8 + occAdj();
+    notes.push("Usually no mortgage insurance. Lenders often ask for 6–12 months of reserves.");
+  }
+  else if(p.id === "fha"){
+    if(!isPrimary()) no("FHA is only for a home you'll live in.");
+    if(credit < 580){ minDown = 10; } else { minDown = 3.5; }
+    if(baseLoan > CONFIG.FHA_LIMIT) no("Loan is above the "+$f(CONFIG.FHA_LIMIT)+" Miami-Dade FHA limit.");
+    var fltv = baseLoan/price*100;
+    var annual = term === 15 ? (fltv > 90 ? 0.40 : 0.15) : (fltv > 95 ? 0.55 : 0.50);
+    financed = baseLoan * 0.0175;
+    rate = baseRate(term) + CONFIG.SPREAD.fha + (FHA_ADJ[credit]||0.9);
+    miMonthly = (baseLoan+financed) * annual/100/12;
+    notes.push("Includes 1.75% upfront insurance added to the loan, plus monthly insurance.");
+    if(S.prop === "condo") look("The condo building must be FHA-approved. Many Sunny Isles towers are not.");
+  }
+  else if(p.id === "va"){
+    if(!isPrimary()) no("VA is only for a home you'll live in.");
+    else if(!S.vet) no("Requires eligible military service.");
+    if(credit < 620) no("Most VA lenders look for a 620+ credit score.");
+    minDown = 0;
+    var dp = sc.downPct, fee = dp >= 10 ? 1.25 : dp >= 5 ? 1.5 : 2.15;
+    financed = baseLoan * fee/100;
+    rate = baseRate(term) + CONFIG.SPREAD.va + (CREDIT_ADJ[credit]||0.5)*0.6;
+    notes.push("No down payment and no monthly mortgage insurance. Funding fee of "+fee+"% added to the loan.");
+    if(baseLoan > CONFIG.CONFORMING_LIMIT) notes.push("Above "+$f(CONFIG.CONFORMING_LIMIT)+" needs full VA entitlement.");
+    if(S.prop === "condo") look("The condo building must be VA-approved.");
+  }
+  else if(p.id === "dscr"){
+    if(S.buyer !== "investor") no("Only for rental property.");
+    if(credit < 660) no("Rental-income loans usually need a 660+ credit score.");
+    minDown = 25;
+    rate = baseRate(30) + CONFIG.SPREAD.dscr + (credit >= 740 ? 0 : credit >= 700 ? 0.25 : 0.5);
+    if(S.prop === "condo") notes.push("Often works for condos that conventional loans won't finance.");
+  }
+
+  if(status !== "no" && sc.downPct + 1e-9 < minDown){
+    look("Needs at least "+minDown+"% down ("+$f(price*minDown/100)+").");
+  }
+
+  var loan = baseLoan + financed;
+  var pi = pmt(loan, rate, term);
+  var tax = price*S.tax/100/12, ins = S.ins/12, hoa = S.hoa;
+  var total = pi + miMonthly + tax + ins + hoa;
+  var r = {id:p.id, status:status, rate:rate, term:term, loan:loan, baseLoan:baseLoan, down:down, pi:pi, mi:miMonthly,
+           tax:tax, ins:ins, hoa:hoa, total:total, notes:notes, minDown:minDown,
+           totalInterest: pi*term*12 - loan,
+           cash: down + price*CONFIG.CLOSING_PCT_PRICE + baseLoan*CONFIG.CLOSING_PCT_LOAN};
+  if(p.id === "dscr" && S.buyer === "investor"){
+    var dscr = S.rent > 0 ? S.rent / (pi + tax + ins + hoa) : 0;
+    r.dscr = dscr;
+    if(status !== "no"){
+      if(dscr >= 1) r.notes.unshift("Rent covers the payment "+dscr.toFixed(2)+"x.");
+      else if(dscr >= 0.75) look("Rent covers only "+dscr.toFixed(2)+"x of the payment. Some lenders allow this at a higher rate.");
+      else no("Rent covers only "+dscr.toFixed(2)+"x of the payment.");
+    }
+  }
+  return r;
+}
+function scenario(over){ return Object.assign({price:S.price, downPct:S.downPct, credit:S.credit, term:S.term}, over||{}); }
+function evaluateAll(sc){ return PROGRAMS.map(function(p){ return evaluate(p, sc); }); }
+function pickAuto(results){
+  var fits = results.filter(function(r){ return r.status === "fit"; });
+  if(!fits.length) fits = results.filter(function(r){ return r.status === "look"; });
+  if(!fits.length) return results[0];
+  // prefer fixed over adjustable, then the term the user picked, then lowest payment
+  fits.sort(function(a,b){ var aa = a.id === "arm" ? 1 : 0, ba = b.id === "arm" ? 1 : 0; var at = a.term === S.term ? 0 : 1, bt = b.term === S.term ? 0 : 1; return aa - ba || at - bt || a.total - b.total; });
+  return fits[0];
+}
+
+/* ===================== render ===================== */
+var STATUS_LABEL = {fit:"May fit", look:"Needs a closer look", no:"Not for this scenario"};
+
+function render(){
+  var results = evaluateAll(scenario());
+  var chosen = null;
+  if(S.selected){ chosen = results.filter(function(r){ return r.id === S.selected && r.status !== "no"; })[0] || null; if(!chosen) S.selected = null; }
+  if(!chosen) chosen = pickAuto(results);
+  var prog = PROGRAMS.filter(function(p){ return p.id === chosen.id; })[0];
+
+  // result panel
+  $("#pay").textContent = $f(chosen.total);
+  $("#prog").innerHTML = "<b>"+esc(prog.name)+"</b> at "+chosen.rate.toFixed(2)+"% "+(S.selected?"":"(best match)")+
+    '<span class="st">'+STATUS_LABEL[chosen.status]+"</span>";
+  var parts = [
+    {k:"Principal & interest", v:chosen.pi, c:"sw1"},
+    {k:"Property tax", v:chosen.tax, c:"sw2"},
+    {k:"Insurance", v:chosen.ins, c:"sw3"},
+    {k:"HOA", v:chosen.hoa, c:"sw4"},
+    {k:"Mortgage insurance", v:chosen.mi, c:"sw5"}
+  ];
+  $("#stack").innerHTML = parts.filter(function(p){ return p.v > 0.5; }).map(function(p){ return '<i class="'+p.c+'" style="flex-grow:'+p.v.toFixed(0)+'"></i>'; }).join("");
+  $("#legend").innerHTML = parts.map(function(p){ return '<div><i class="'+p.c+'"></i><span>'+p.k+'</span><span>'+$f(p.v)+'</span></div>'; }).join("");
+  $("#s-loan").textContent = $f(chosen.loan);
+  $("#s-ltv").textContent = pct(chosen.baseLoan/S.price*100 || 0, 1);
+  $("#s-cash").textContent = $f(chosen.cash);
+  $("#s-int").textContent = $f(Math.max(0, chosen.totalInterest));
+
+  // loans list
+  $("#loan-list").innerHTML = results.map(function(r){
+    var p = PROGRAMS.filter(function(x){ return x.id === r.id; })[0];
+    var active = r.id === chosen.id;
+    return '<div class="loan '+r.status+'"><div><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.sub)+'</div><span class="badge '+r.status+'">'+STATUS_LABEL[r.status]+'</span></div>'+
+      '<div class="num"><small>Est. rate</small><b>'+(r.status==="no"?"—":r.rate.toFixed(2)+"%")+'</b></div>'+
+      '<div class="num"><small>Monthly</small><b>'+(r.status==="no"?"—":$f(r.total))+'</b></div>'+
+      '<div class="notes"><ul>'+(r.status==="no" ? r.notes.slice(0,1) : r.notes.slice(0,3)).map(function(n){ return "<li>"+esc(n)+"</li>"; }).join("")+'</ul></div>'+
+      '<button class="use" data-use="'+r.id+'" aria-pressed="'+active+'"'+(r.status==="no"?" disabled":"")+'>'+(active?"Showing":"Use this")+'</button></div>';
+  }).join("");
+  $("#condo-note").textContent = S.prop === "condo"
+    ? "About condos: lenders review the whole building, including its reserves, special assessments and how many units are rentals. Since Florida's post-Surfside safety laws, many older towers need inspections and repairs first. A building that doesn't qualify can still be bought with a portfolio or investor loan."
+    : "";
+  $("#condo-note").hidden = S.prop !== "condo";
+
+  // simulation
+  var steps = [3.5, 5, 10, 15, 20, 25, 30];
+  if(steps.indexOf(S.downPct) < 0){ steps.push(S.downPct); steps.sort(function(a,b){return a-b;}); }
+  var p0 = PROGRAMS.filter(function(x){ return x.id === chosen.id; })[0];
+  $("#sim-sub").textContent = "Same home, "+p0.name+" loan, different down payments. Select a row to use it.";
+  $("#sim").innerHTML = steps.map(function(d){
+    var r = evaluate(p0, scenario({downPct:d}));
+    var cur = Math.abs(d - S.downPct) < 1e-9;
+    var below = r.status === "no" || d + 1e-9 < r.minDown;
+    return '<tr data-down="'+d+'" class="'+(cur?"current ":"")+(below?"below":"")+'" tabindex="0">'+
+      '<td>'+d+'%</td><td>'+$f(r.down)+'</td><td>'+$f(r.loan)+'</td>'+
+      '<td>'+(below?"—":r.rate.toFixed(2)+"%")+'</td><td>'+(below?"—":r.mi>0.5?$f(r.mi)+"/mo":"None")+'</td>'+
+      '<td class="total">'+(below?"Below minimum":$f(r.total))+'</td><td>'+$f(r.cash)+'</td></tr>';
+  }).join("");
+
+  // attached scenario for the lead
+  $("#attached").innerHTML = "<b>Your scenario will be attached:</b> "+esc(summary(chosen, prog));
+  LAST = {chosen:chosen, prog:prog};
+}
+var LAST = null;
+function summary(c, p){
+  var buyer = {first:"First-time buyer", repeat:"Repeat buyer (main home)", second:"Second home", investor:"Investor"}[S.buyer];
+  return cap(S.prop)+", "+$f(S.price)+", "+S.downPct+"% down, "+buyer+(S.vet?" (veteran)":"")+", credit "+creditLabel()+
+    ", "+p.name+" at "+c.rate.toFixed(2)+"%, about "+$f(c.total)+"/mo";
+}
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function creditLabel(){ var o = $("#credit").selectedOptions[0]; return o ? o.textContent : S.credit; }
+
+/* ===================== inputs ===================== */
+function segBind(id, key, after){
+  $$("#"+id+" button").forEach(function(b){
+    b.addEventListener("click", function(){
+      S[key] = b.dataset.v;
+      $$("#"+id+" button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+      if(after) after();
+      render();
+    });
+  });
+}
+segBind("prop","prop", applyDefaults);
+segBind("buyer","buyer", syncBuyer);
+function syncBuyer(){
+  var primary = isPrimary();
+  $("#vet-wrap").hidden = !primary;
+  if(!primary){ S.vet = false; $("#vet").checked = false; }
+  $("#rent-wrap").hidden = S.buyer !== "investor";
+}
+$("#vet").addEventListener("change", function(){ S.vet = this.checked; render(); });
+
+function moneyInput(el, onVal){
+  el.addEventListener("input", function(){
+    var pos = el.value.length - el.selectionStart;
+    var n = num(el.value);
+    el.value = n ? commas(n) : "";
+    try{ var np = Math.max(0, el.value.length - pos); el.setSelectionRange(np, np); }catch(e){}
+    onVal(n);
+  });
+}
+moneyInput($("#price"), function(n){ S.price = Math.max(0,n); syncDown("pct"); render(); });
+moneyInput($("#downAmt"), function(n){ S.downPct = S.price ? Math.min(100, Math.round(n/S.price*1000)/10) : 0; syncDown("amt"); render(); });
+$("#downPct").addEventListener("input", function(){ S.downPct = Math.min(100, Math.max(0, num(this.value))); syncDown("pctField"); render(); });
+$("#downRange").addEventListener("input", function(){ S.downPct = num(this.value); syncDown("range"); render(); });
+function syncDown(from){
+  if(from !== "pctField") $("#downPct").value = S.downPct;
+  if(from !== "amt") $("#downAmt").value = commas(S.price*S.downPct/100);
+  if(from !== "range") $("#downRange").value = Math.min(50, S.downPct);
+}
+$("#credit").addEventListener("change", function(){ S.credit = +this.value; render(); });
+$("#term").addEventListener("change", function(){ S.term = +this.value; render(); });
+moneyInput($("#rent"), function(n){ S.rent = n; render(); });
+$("#tax").addEventListener("input", function(){ S.tax = num(this.value); S.edited.tax = true; render(); });
+moneyInput($("#ins"), function(n){ S.ins = n; S.edited.ins = true; render(); });
+moneyInput($("#hoa"), function(n){ S.hoa = n; S.edited.hoa = true; render(); });
+
+document.addEventListener("click", function(e){
+  var u = e.target.closest("[data-use]");
+  if(u && !u.disabled){ S.selected = u.dataset.use; render(); document.getElementById("calculator").scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  var tr = e.target.closest("#sim tr[data-down]");
+  if(tr){ S.downPct = +tr.dataset.down; syncDown(); render(); }
+});
+$("#sim").addEventListener("keydown", function(e){
+  if((e.key === "Enter" || e.key === " ") && e.target.matches("tr[data-down]")){ e.preventDefault(); S.downPct = +e.target.dataset.down; syncDown(); render(); var t = $('#sim tr.current'); if(t) t.focus(); }
+});
+
+/* ===================== lead form ===================== */
+var market = null, area = null;
+$$("#market button").forEach(function(b){
+  b.addEventListener("click", function(){
+    market = b.dataset.v;
+    $$("#market button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+    $("#fields").hidden = false;
+    $("#yes-fields").hidden = market !== "yes";
+    $("#phone-opt").hidden = market === "yes";
+    $("#submit").textContent = market === "yes" ? "Send my details" : "Keep me informed";
+    $("#market-err").textContent = "";
+    $("#f-name").focus();
+  });
+});
+$$("#area button").forEach(function(b){
+  b.addEventListener("click", function(){
+    area = b.dataset.v;
+    $$("#area button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+    $("#area-err").textContent = "";
+  });
+});
+function setErr(id, msg){ var e = $("#"+id+"-err"); if(e) e.textContent = msg; var f = $("#"+id); if(f && f.tagName !== "DIV") f.setAttribute("aria-invalid", msg ? "true" : "false"); return !msg; }
+function validate(){
+  var ok = true;
+  if(!market){ setErr("market","Choose Yes or Not yet."); return false; }
+  var name = $("#f-name").value.trim(), email = $("#f-email").value.trim(), phone = $("#f-phone").value.trim();
+  ok = setErr("f-name", name.split(/\s+/).length < 2 ? "Enter your first and last name." : "") && ok;
+  ok = setErr("f-email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "" : "Enter an email like name@example.com.") && ok;
+  var digits = phone.replace(/\D/g,"");
+  var phoneMsg = (market === "yes" && !digits) ? "Enter your phone number." : (digits && (digits.length < 10 || digits.length > 15)) ? "Enter a phone number with area code, like 305 555 0123." : "";
+  ok = setErr("f-phone", phoneMsg) && ok;
+  if(market === "yes"){
+    ok = setErr("area", area ? "" : "Choose the area you're interested in.") && ok;
+    ok = setErr("f-budget", $("#f-budget").value ? "" : "Choose a budget.") && ok;
+    ok = setErr("f-time", $("#f-time").value ? "" : "Choose a timeline.") && ok;
+  }
+  ok = setErr("f-consent", $("#f-consent").checked ? "" : "Check the box so Carmen can contact you.") && ok;
+  return ok;
+}
+$("#lead").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!validate()){ var bad = $("#lead [aria-invalid='true']") || $("#market button"); if(bad) bad.focus(); return; }
+  var lead = {
+    inMarket: market === "yes" ? "Yes" : "Not yet",
+    name: $("#f-name").value.trim(), email: $("#f-email").value.trim(), phone: $("#f-phone").value.trim(),
+    area: market === "yes" ? area : "", budget: market === "yes" ? $("#f-budget").value : "", timeline: market === "yes" ? $("#f-time").value : "",
+    scenario: LAST ? summary(LAST.chosen, LAST.prog) : "", submittedAt: new Date().toISOString(), source: "Mortgage estimator"
+  };
+  var saved = read("sifl_leads", []); saved.push(lead); store("sifl_leads", saved);
+  var btn = $("#submit"); btn.disabled = true; btn.textContent = "Sending…";
+  function done(){ thanks(lead.name.split(" ")[0]); }
+  if(CONFIG.LEAD_ENDPOINT){
+    fetch(CONFIG.LEAD_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json", "Accept":"application/json"}, body:JSON.stringify(lead)})
+      .then(function(res){ if(!res.ok) throw new Error(res.status); done(); })
+      .catch(function(){ btn.disabled = false; btn.textContent = "Try again"; setErr("f-consent","Your details didn't send. Check your connection and try again."); });
+  } else if(CONFIG.LEAD_EMAIL){
+    var body = Object.keys(lead).map(function(k){ return k+": "+lead[k]; }).join("\n");
+    window.location.href = "mailto:"+CONFIG.LEAD_EMAIL+"?subject="+encodeURIComponent("New lead: "+lead.name)+"&body="+encodeURIComponent(body);
+    done();
+  } else {
+    if(window.console) console.warn("No LEAD_ENDPOINT or LEAD_EMAIL set. Lead saved in this browser only:", lead);
+    done();
+  }
+});
+function thanks(first){
+  $("#form-panel").innerHTML = '<div class="thanks"><div class="mono">Gracias</div><h3>Thank you, '+esc(first)+'.</h3>'+
+    '<p>Carmen will contact you personally within one business day.</p></div>'+
+    '<div class="notice" role="note"><b>Educational only.</b><span>This page does not provide loan offers or rate quotes. Contact a licensed mortgage broker or lender for an actual quote.</span></div>';
+}
+
+/* ===================== static text ===================== */
+$("#rate-note").textContent = "Starting rates: 30-year "+CONFIG.RATES.fixed30.toFixed(2)+"%, 15-year "+CONFIG.RATES.fixed15.toFixed(2)+"% ("+CONFIG.RATES.source+", "+CONFIG.RATES.asOf+").";
+$("#legal").textContent = "For educational purposes only. Payments, rates, loan limits, taxes, insurance and HOA figures are estimates and may not reflect current lender pricing or your eligibility. "+
+  "Base rates from the "+CONFIG.RATES.source+" national averages as of "+CONFIG.RATES.asOf+", adjusted by estimate. This is not a loan offer, commitment or rate quote. "+
+  "Carmen Geraldine Schafer is a licensed real estate Broker Associate (Lic. #3226715) with Dezer Platinum Realty and is not a mortgage lender or loan originator. Contact a licensed mortgage broker or lender for an actual quote. Equal Housing Opportunity.";
+
+applyDefaults(); syncBuyer(); syncDown(); render();
+})();
+</script>
+</body>
+</html>
